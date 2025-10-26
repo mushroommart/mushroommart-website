@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MushroomMart — Wholesale & Fresh Mushroom Marketplace India</title>
+  <meta name="description" content="MushroomMart connects mushroom growers with buyers — wholesale, retail, and HoReCa. Buy fresh oyster, button, shiitake mushrooms with traceability & sustainable sourcing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #3b7d3b;
+      --accent: #f3c623;
+      --bg: #f7f7f7;
+      --white: #fff;
+      --dark: #222;
+      --shadow: 0 2px 16px 0 rgba(60,60,60,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Roboto', sans-serif; background: var(--bg); color: var(--dark);
+    }
+    header {
+      background: var(--white); box-shadow: var(--shadow);
+      padding: 0.5rem 0; position: sticky; top: 0; z-index: 10;
+    }
+    nav {
+      max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo {
+      font-size: 1.8rem; font-weight: 700; color: var(--primary); letter-spacing: -1px;
+    }
+    .nav-links a {
+      margin: 0 14px; text-decoration: none; color: var(--dark); font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary);}
+    .hero {
+      background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1100&q=80') center/cover no-repeat;
+      min-height: 350px; display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .hero-overlay {
+      background: rgba(59, 125, 59, 0.68); position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .hero-content {
+      position: relative; z-index: 1; color: var(--white); text-align: center;
+      max-width: 600px; margin: auto;
+    }
+    .hero-title { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+    .hero-sub { font-size: 1.2rem; margin-bottom: 22px; }
+    .hero-cta {
+      display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn {
+      padding: 12px 28px; border-radius: 25px; border: none;
+      background: var(--accent); color: var(--dark); font-weight: bold; font-size: 1rem; cursor: pointer; box-shadow: var(--shadow); transition: background 0.2s;
+    }
+    .btn.primary { background: var(--primary); color: var(--white);}
+    .btn:hover { background: #e6b507;}
+    main { max-width: 1100px; margin: 40px auto 0 auto; padding: 0 16px;}
+    section { margin-bottom: 48px;}
+    h2 { color: var(--primary);}
+    .features-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 30px;
+    }
+    .feature-card {
+      background: var(--white); border-radius: 10px; box-shadow: var(--shadow); padding: 22px 20px; text-align: center;
+    }
+    .feature-icon {
+      font-size: 2.2rem; color: var(--primary); margin-bottom: 10px;
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+    }
+    .product-card {
+      background: var(--white); border-radius: 10px; box-shadow: var(--shadow); padding: 16px;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .product-img {
+      width: 100px; height: 100px; object-fit: cover; border-radius: 7px; margin-bottom: 10px;
+    }
+    .product-title { font-weight: bold; font-size: 1.1rem; margin-bottom: 4px;}
+    .product-price { color: var(--primary); font-weight: bold; margin-bottom: 7px;}
+    .product-desc { font-size: 0.96rem; margin-bottom: 8px;}
+    .about-values {
+      display: flex; flex-wrap: wrap; gap: 18px; margin-top: 18px; margin-bottom: 8px;
+    }
+    .about-value {
+      flex: 1 1 180px; background: #fff8e1; border-radius: 7px; padding: 12px;
+      color: var(--primary); font-weight: 500; text-align: center;
+    }
+    .cta-bar {
+      background: var(--primary); color: var(--white); border-radius: 10px; padding: 24px 16px; text-align: center; margin: 34px 0;
+      box-shadow: var(--shadow);
+    }
+    .cta-bar .btn { margin: 8px 4px;}
+    .form-group { margin-bottom: 16px;}
+    label { display: block; font-weight: 500; margin-bottom: 4px;}
+    input, textarea {
+      width: 100%; padding: 10px; border-radius: 5px; border: 1px solid #bbb; font-family: inherit;
+      font-size: 1rem;
+    }
+    textarea { min-height: 92px;}
+    .blog-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px;
+    }
+    .blog-card {
+      background: var(--white); border-radius: 10px; box-shadow: var(--shadow); padding: 16px 12px;
+      display: flex; flex-direction: column;
+    }
+    .blog-title { font-weight: bold; color: var(--primary); margin-bottom: 6px;}
+    .blog-snippet { font-size: 1rem; color: #444;}
+    footer {
+      background: var(--primary); color: var(--white); text-align: center; padding: 22px 8px; margin-top: 36px;
+      font-size: 1.02rem; border-radius: 10px 10px 0 0;
+    }
+    .footer-social a {
+      color: var(--accent); margin: 0 8px; font-size: 1.3rem; text-decoration: none;
+    }
+    @media (max-width: 600px) {
+      nav { flex-direction: column; }
+      .about-values { flex-direction: column;}
+      .hero-title { font-size: 1.6rem;}
+      .hero-sub { font-size: 1rem;}
+      main { padding: 0 3vw;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">MushroomMart</div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#farmers">For Farmers</a>
+        <a href="#buyers">For Buyers</a>
+        <a href="#knowledge">Knowledge Hub</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <div class="hero-title">Fresh Mushrooms. Direct from Growers.</div>
+        <div class="hero-sub">India's trusted digital marketplace for wholesale & retail mushrooms.</div>
+        <div class="hero-cta">
+          <a href="#products"><button class="btn primary">Buy Mushrooms</button></a>
+          <a href="#farmers"><button class="btn">Register as a Farmer</button></a>
+          <a href="#knowledge"><button class="btn">Explore Knowledge Hub</button></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="products">
+      <h2>Featured Products</h2>
+      <div class="products-grid">
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Oyster Mushrooms" class="product-img" />
+          <div class="product-title">Fresh Oyster Mushrooms – 500g</div>
+          <div class="product-price">₹120</div>
+          <div class="product-desc">Harvested within 24 hours, perfect for cooking. Plump, juicy, and sustainably grown.</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80" alt="Button Mushrooms" class="product-img" />
+          <div class="product-title">Button Mushrooms – 1kg</div>
+          <div class="product-price">₹220</div>
+          <div class="product-desc">Classic white, firm and fresh. Hygienically packed, ideal for all cuisines and bulk buyers.</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1519864600265-abb23847ef2c?auto=format&fit=crop&w=400&q=80" alt="Shiitake Mushroom" class="product-img" />
+          <div class="product-title">Shiitake Mushrooms – 250g (Exotic)</div>
+          <div class="product-price">₹350</div>
+          <div class="product-desc">Premium, aromatic, perfect for gourmet dishes. Sourced from certified growers, rich in umami.</div>
+        </div>
+        <div class="product-card">
+          <img src="https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=400&q=80" alt="Dried Oyster Mushrooms" class="product-img" />
+          <div class="product-title">Dried Oyster Mushrooms – 100g</div>
+          <div class="product-price">₹90</div>
+          <div class="product-desc">Long shelf life, rehydrates easily. Sun-dried, retains full flavor and nutrition, ideal for curries.</div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <span>See our full catalogue or place a bulk order!</span>
+        <a href="#contact"><button class="btn primary">Contact Sales</button></a>
+      </div>
+    </section>
+
+    <section id="farmers">
+      <h2>For Farmers</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌱</div>
+          <div class="feature-title"><strong>Direct Market Access</strong></div>
+          <div>List your produce, reach buyers nationwide, and get better prices.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📱</div>
+          <div class="feature-title"><strong>Easy Onboarding</strong></div>
+          <div>Simple registration, mobile-friendly dashboard, and fast listing.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <div class="feature-title"><strong>Timely Payments</strong></div>
+          <div>Secure, transparent settlements for every sale—no middlemen.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <div class="feature-title"><strong>Knowledge Support</strong></div>
+          <div>Access expert guides, market trends, and a vibrant community.</div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <div style="font-size:1.15rem; margin-bottom:5px;">Ready to reach new markets?</div>
+        <a href="#contact"><button class="btn">Register as a Farmer Now</button></a>
+      </div>
+    </section>
+
+    <section id="buyers">
+      <h2>For Buyers</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🍄</div>
+          <div class="feature-title"><strong>Freshness Guaranteed</strong></div>
+          <div>Mushrooms sourced directly from partner farms, delivered fast.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛒</div>
+          <div class="feature-title"><strong>Variety & Bulk Orders</strong></div>
+          <div>Button, Oyster, Milky, Shiitake & more. Special rates for HoReCa.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <div class="feature-title"><strong>Traceable & Safe</strong></div>
+          <div>Know your grower, batch, and harvest date. Hygienic packaging.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌟</div>
+          <div class="feature-title"><strong>Trusted Platform</strong></div>
+          <div>Verified vendors, secure payment, and excellent support.</div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <span>Browse all mushroom varieties or request a custom quote today!</span>
+        <a href="#products"><button class="btn primary">Browse Products</button></a>
+        <a href="#contact"><button class="btn">Bulk Order Enquiry</button></a>
+      </div>
+    </section>
+
+    <section id="knowledge">
+      <h2>Knowledge Hub / Blog</h2>
+      <div class="blog-list">
+        <div class="blog-card">
+          <div class="blog-title">How to Start Profitable Oyster Mushroom Farming</div>
+          <div class="blog-snippet">A beginner’s guide to setting up your own oyster mushroom farm, from spawn to harvest and marketing tips.</div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-title">Health Benefits of Adding Mushrooms to Your Diet</div>
+          <div class="blog-snippet">Discover why mushrooms are a superfood—rich in protein, vitamins, and immunity boosters for all ages.</div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-title">Latest Market Prices for Button & Shiitake Mushrooms</div>
+          <div class="blog-snippet">Weekly price trends, regional demand, and best practices to maximize your returns.</div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-title">Simple Mushroom Recipes for Home Cooks</div>
+          <div class="blog-snippet">Try our top 5 easy recipes using fresh and dried mushrooms for delicious, healthy meals.</div>
+        </div>
+      </div>
+      <div class="cta-bar">
+        <span>Want more? Read all blog posts or subscribe for updates!</span>
+        <a href="#contact"><button class="btn">Subscribe to Newsletter</button></a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>About MushroomMart</h2>
+      <p>
+        MushroomMart is India’s first dedicated digital marketplace connecting mushroom growers, buyers, and enthusiasts.  
+        We empower small and marginal farmers, wholesalers, retailers, and conscious consumers by providing a transparent, data-driven trading platform for all things mushroom.
+      </p>
+      <ul>
+        <li><strong>Mission:</strong> To revolutionize India’s mushroom value chain by making trading, learning, and thriving accessible for everyone.</li>
+        <li><strong>Vision:</strong> A future where every mushroom farmer gets fair market access, and every buyer finds fresh, traceable, and sustainable mushrooms with ease.</li>
+      </ul>
+      <div class="about-values">
+        <div class="about-value">Inclusivity</div>
+        <div class="about-value">Transparency</div>
+        <div class="about-value">Sustainability</div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form onsubmit="alert('Thank you! We have received your message.'); return false;" style="max-width:420px; margin:0 auto;">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input id="name" type="text" required placeholder="Your Name"/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com"/>
+        </div>
+        <div class="form-group">
+          <label for="msg">Message</label>
+          <textarea id="msg" required placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="btn primary" type="submit">Send Message</button>
+      </form>
+      <div style="margin-top:20px; text-align:center;">
+        <div>Email: <a href="mailto:support@mushroommart.in">support@mushroommart.in</a></div>
+        <div>Phone: +91-XXXXXXXXXX</div>
+        <div>
+          Social: 
+          <a href="https://instagram.com/mushroommartindia" target="_blank">Instagram</a> | 
+          <a href="https://facebook.com/mushroommart" target="_blank">Facebook</a> | 
+          <a href="https://linkedin.com/company/mushroommart" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      &copy; 2025 MushroomMart. All rights reserved. |
+      <a href="#privacy" style="color:#fff8e1;">Privacy Policy</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://instagram.com/mushroommartindia" target="_blank" title="Instagram">📸</a>
+      <a href="https://facebook.com/mushroommart" target="_blank" title="Facebook">📘</a>
+      <a href="https://linkedin.com/company/mushroommart" target="_blank" title="LinkedIn">💼</a>
+    </div>
+  </footer>
+</body>
+</html>
